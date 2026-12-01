@@ -68,6 +68,9 @@ body{padding-bottom:96px}
 #ofab,#dadd{width:58px;height:58px;border-radius:50%;font-size:2rem;line-height:1;margin:0;padding:0;box-shadow:0 4px 14px #0004;pointer-events:auto}
 .box{background:var(--card);width:100%;max-width:520px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}
 section[hidden]{display:none}
+#efil button.on{background:var(--pr);color:var(--prt)}
+.eh{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin:14px 0 2px;padding:10px 12px;background:var(--bd);color:var(--tx);border-radius:10px;font-weight:700;text-align:left}
+.eh small{font-weight:400;color:var(--mu);font-size:.85rem}
 </style>
 </head>
 <body>
@@ -155,20 +158,47 @@ section[hidden]{display:none}
 <button id="cgo" type="button">হিসাব করুন</button>
 </div>
 <div class="card" id="cres" hidden></div>
-<p class="mu" style="text-align:center">হিসাব আনুমানিক। পে-স্লিপের সাথে মিলিয়ে নিন।</p>
+<p class="mu" style="text-align:center">হিসাব আপনার দেওয়া তথ্যের ভিত্তিতে করা হয়। চূড়ান্ত বেতনের জন্য পে-স্লিপ দেখে নিন।</p>
 </section>
 
 <section id="s-appinfo">
-<div class="card" style="text-align:center"><span class="av" style="margin:0 auto 8px;width:64px;height:64px;font-size:1.6rem">📒</span><h2 style="margin:0">হিসাব সাথী - OT ও খরচ</h2><p class="mu">Hisab Sathi - OT &amp; Expense<br>সংস্করণ ১.০</p></div>
+<div class="card" style="text-align:center">
+<img src="icon-512.png" alt="" style="width:76px;height:76px;border-radius:18px;margin:0 auto 8px;display:block">
+<h2 style="margin:0">হিসাব সাথী - OT ও খরচ</h2>
+<p class="mu">Hisab Sathi - OT &amp; Expense<br>সংস্করণ ১.০.০</p>
+<p style="margin-top:8px">ওভারটাইম, বেতন, খরচ, সঞ্চয় আর দেনা পাওনা, সব হিসাব এক অ্যাপে। বিনামূল্যে, বিজ্ঞাপন ছাড়া।</p>
+</div>
+
 <div class="card"><h2>এই অ্যাপে যা আছে</h2>
-<p>⏱️ <b>ওভারটাইম হিসাব:</b> প্রতিদিনের OT, প্রতি ঘণ্টার রেট ও মাসের মোট প্রাপ্য</p>
-<p>🎯 <b>সঞ্চয় হিসাব:</b> মাস শেষের সঞ্চয়ের খাতা ও পরিকল্পনা</p>
-<p>🧾 <b>প্রতিদিনের খরচ:</b> খরচের তালিকা, রিপোর্ট ও মাসিক বাজেট</p>
-<p>🤝 <b>দেনা পাওনা:</b> কার কাছে কত টাকা, সব এক জায়গায়</p></div>
+<p>⏱️ <b>ওভারটাইম ও বেতন</b><br>
+• প্রতিদিনের OT ঘণ্টা লিখুন, সাধারণ দিন ও শুক্রবারের আলাদা গুণক<br>
+• অনুপস্থিতি ও অগ্রিম বাদ দিয়ে মাসের নিট বেতন<br>
+• বেতন স্লিপ PDF বা ছবি করে সংরক্ষণ ও শেয়ার<br>
+• গত মাসের সাথে তুলনা</p>
+<p>🧾 <b>প্রতিদিনের খরচ</b><br>
+• খাত অনুযায়ী খরচ: বাজার, খাবার, বাড়ি ভাড়া, যাতায়াত, ওষুধ, বিল, রিচার্জ, কিস্তি ইত্যাদি<br>
+• মাসিক বাজেট ও খাত অনুযায়ী চার্ট<br>
+• বাড়ি ভাড়া বা বিলের মতো নিয়মিত খরচের রিমাইন্ডার</p>
+<p>🎯 <b>সঞ্চয়</b><br>
+• সঞ্চয়ের খাতা, পরিকল্পনা ও লক্ষ্য</p>
+<p>🤝 <b>দেনা পাওনা</b><br>
+• কার কাছে কত পাবেন বা কাকে কত দিতে হবে<br>
+• আংশিক পরিশোধ ও পরিশোধের তারিখ<br>
+• WhatsApp বা SMS-এ ভদ্রভাবে তাগাদা</p></div>
+
+<div class="card"><h2>আরও সুবিধা</h2>
+<p>🔔 সব রিমাইন্ডার এক জায়গায়, ওপরের ঘণ্টা বাটনে</p>
+<p>💾 ব্যাকআপ কোড দিয়ে তথ্য সংরক্ষণ ও ফেরত আনা</p>
+<p>📊 Excel বা Google Sheets-এর জন্য CSV এক্সপোর্ট</p>
+<p>🌙 ডার্ক ও লাইট থিম</p>
+<p>📶 ইন্টারনেট ছাড়াও চলে</p></div>
+
 <div class="card"><h2>জেনে রাখুন</h2>
-<p>• এই অ্যাপের হিসাব আনুমানিক। পে-স্লিপের সাথে মিলিয়ে নিন।</p>
-<p>• এটি কোনো সরকারি অ্যাপ নয়।</p>
-<p>• সব তথ্য শুধু আপনার ফোনে সেভ থাকে, তাই মাঝে মাঝে ব্যাকআপ নিন।</p></div>
+<p>• 🔒 আপনার সব তথ্য শুধু আপনার ফোনে থাকে। কোনো অ্যাকাউন্ট বা লগইন লাগে না।</p>
+<p>• 💾 ফোন বদলানোর আগে বা অ্যাপ মুছে ফেলার আগে ব্যাকআপ কোড সংরক্ষণ করুন।</p>
+<p>• 🧮 হিসাব আপনার দেওয়া তথ্যের ভিত্তিতে করা হয়। চূড়ান্ত বেতনের জন্য কোম্পানির পে-স্লিপ দেখে নিন।</p>
+<p>• ℹ️ এটি কোনো সরকারি অ্যাপ নয়।</p></div>
+
 <div class="card">
 <a class="mi" href="#info-tutorial"><span>▶️ কীভাবে ব্যবহার করবেন</span><span>›</span></a>
 <a class="mi" href="#info-privacy"><span>🔒 প্রাইভেসি পলিসি</span><span>›</span></a>
@@ -195,7 +225,7 @@ section[hidden]{display:none}
 <div class="card">
 <a class="mi" href="#info-contact"><span>✉️ যোগাযোগ করুন</span><span>›</span></a>
 <div class="mi" id="shr"><span>🔗 শেয়ার করুন</span><span>›</span></div>
-<div class="mi" id="rtus"><span>⭐ ৫ স্টার রেটিং দিন</span><span>›</span></div>
+<div class="mi" id="rtus"><span>⭐ ফাইভ স্টার</span><span>›</span></div>
 <a class="mi" href="#info-tutorial"><span>▶️ কীভাবে ব্যবহার করবেন</span><span>›</span></a>
 <a class="mi" href="#info-privacy"><span>🔒 প্রাইভেসি পলিসি</span><span>›</span></a>
 </div>
@@ -205,16 +235,49 @@ section[hidden]{display:none}
 
 <section id="s-ot-sheet"><div class="card"><h2>ওভারটাইম ডেটাশিট</h2><div style="overflow-x:auto"><table id="dsh" style="width:100%;border-collapse:collapse"></table></div></div></section>
 
-<section id="s-info-contact"><div class="card"><h2>যোগাযোগ</h2><p>আপনার মতামত ও সমস্যা জানাতে ইমেইল বা ফেসবুক পেজের ঠিকানা এখানে যোগ করা হবে।</p></div></section>
+<section id="s-info-contact"><div class="card"><h2>যোগাযোগ</h2><p>আপনার মতামত বা সমস্যা জানাতে ইমেইল করুন:<br><a href="mailto:mdhabiburrahman0978@gmail.com"><b>mdhabiburrahman0978@gmail.com</b></a></p></div></section>
 
-<section id="s-info-tutorial"><div class="card"><h2>কীভাবে ব্যবহার করবেন</h2>
-<p>১. <b>ওভারটাইম হিসাব</b>: বেতন এডে গ্রস ও বেসিক বেতন দিন, তারপর প্রতিদিনের OT ঘণ্টা যোগ করুন। রিপোর্টে মোট প্রাপ্য দেখুন।</p>
-<p>২. <b>সঞ্চয় হিসাব</b>: মাস শেষে কত সঞ্চয় করলেন সঞ্চয়ের খাতায় লিখুন, আর নতুন পরিকল্পনা যোগ করুন।</p>
-<p>৩. <b>প্রতিদিনের খরচ</b>: খরচ লিখুন ও মাসের বাজেট সেট করুন।</p>
-<p>৪. <b>দেনা পাওনা</b>: ব্যক্তি যোগ করে "আমি দিলাম" বা "আমি পেলাম" লিখুন।</p>
-<p>৫. মাঝে মাঝে ব্যাকআপ নিয়ে রাখুন: প্রোফাইল → ব্যাকআপ ও রিস্টোর।</p></div></section>
+<section id="s-info-tutorial">
+<div class="card"><h2>শুরু করুন ৩ ধাপে</h2>
+<p>১️⃣ <b>প্রোফাইলে</b> আপনার নাম লিখুন।<br>
+২️⃣ <b>ওভারটাইম</b> অংশে আপনার বেতনের তথ্য দিন।<br>
+৩️⃣ প্রতিদিন কাজ শেষে ঘণ্টা আর খরচ লিখে রাখুন।</p>
+<p class="mu">বাকি সব হিসাব অ্যাপ নিজেই করে দেবে।</p></div>
 
-<section id="s-info-privacy"><div class="card"><h2>প্রাইভেসি পলিসি</h2><p>আপনার সব তথ্য (বেতন, খরচ, সঞ্চয়, দেনা পাওনা, নাম, মোবাইল) শুধু আপনার ফোনে সেভ থাকে। এই অ্যাপ কোনো তথ্য সার্ভারে পাঠায় না, বিক্রি বা শেয়ার করে না।</p><p>ব্যাকআপ কোড আপনি নিজে তৈরি করেন ও নিজের কাছে রাখেন। তথ্য মুছলে বা ফোন বদলালে ব্যাকআপ ছাড়া ফেরত আনা যাবে না।</p></div></section>
+<div class="card"><h2>⏱️ ওভারটাইম ও বেতন</h2>
+<p>১. প্রথমবার মূল বেতন যোগ করুন: গ্রস বেতন ও বেসিক বেতন দিন।<br>
+২. প্রতিদিনের OT ঘণ্টা যোগ করুন। শুক্রবারের জন্য আলাদা গুণক পাবেন।<br>
+৩. অনুপস্থিতি ও অগ্রিম থাকলে তা যোগ করুন।<br>
+৪. রিপোর্টে মাসের মোট প্রাপ্য ও গত মাসের তুলনা দেখুন।<br>
+৫. দরকার হলে বেতন স্লিপ PDF বা ছবি করে সংরক্ষণ বা শেয়ার করুন।</p></div>
+
+<div class="card"><h2>🧾 প্রতিদিনের খরচ</h2>
+<p>১. খরচ করলেই খাত বেছে টাকার পরিমাণ লিখুন।<br>
+২. মাসের বাজেট ঠিক করুন, তাহলে কত খরচ হলো ও কত বাকি তা দেখা যাবে।<br>
+৩. রিপোর্টে খাত অনুযায়ী চার্ট দেখুন।<br>
+৪. বাড়ি ভাড়া বা বিলের মতো নিয়মিত খরচের রিমাইন্ডার দিয়ে রাখুন।</p></div>
+
+<div class="card"><h2>🎯 সঞ্চয়</h2>
+<p>১. মাস শেষে যা জমালেন সঞ্চয়ের খাতায় লিখুন।<br>
+২. নতুন পরিকল্পনা বা লক্ষ্য যোগ করে এগোনো দেখুন।</p></div>
+
+<div class="card"><h2>🤝 দেনা পাওনা</h2>
+<p>১. ব্যক্তি যোগ করুন, তারপর "আমি দিলাম" বা "আমি পেলাম" বেছে টাকার পরিমাণ লিখুন।<br>
+২. পরিশোধের তারিখ ঠিক করুন, সময় হলে অ্যাপ মনে করিয়ে দেবে।<br>
+৩. আংশিক টাকা ফেরত এলে তা লিখে রাখুন।<br>
+৪. WhatsApp বা SMS-এ ভদ্রভাবে তাগাদা পাঠান।</p></div>
+
+<div class="card"><h2>💾 তথ্য নিরাপদ রাখুন</h2>
+<p>• ওপরের 🔔 বাটনে সব রিমাইন্ডার এক জায়গায় দেখুন।<br>
+• <b>প্রোফাইল → ব্যাকআপ ও রিস্টোর</b> থেকে ব্যাকআপ কোড তৈরি করে নিজেকে WhatsApp বা Gmail-এ পাঠিয়ে রাখুন।<br>
+• ফোন বদলানোর আগে বা অ্যাপ মুছে ফেলার আগে অবশ্যই ব্যাকআপ নিন।<br>
+• Excel বা Google Sheets-এর জন্য CSV এক্সপোর্টও আছে।</p></div>
+</section>
+
+<section id="s-info-privacy"><div class="card"><h2>প্রাইভেসি পলিসি</h2>
+<p><b>১. আপনার তথ্য কোথায় থাকে</b><br>আপনার সব তথ্য (বেতন, ওভারটাইম, খরচ, সঞ্চয়, দেনা পাওনা, নাম ও মোবাইল নম্বর) শুধু আপনার নিজের ফোনেই সেভ থাকে এবং আপনার নিয়ন্ত্রণে থাকে। আমরা আপনার কোনো তথ্য সংরক্ষণ করি না।</p>
+<p><b>২. ব্যাকআপ</b><br>যেহেতু আমরা আপনার তথ্য সংরক্ষণ করি না, তাই ব্যাকআপ কোড আপনি নিজে তৈরি করেন এবং নিজের কাছে রাখেন। অ্যাপের ডেটা মুছলে (Clear data), অ্যাপ আনইনস্টল করলে বা ফোন বদলালে ব্যাকআপ ছাড়া তথ্য ফেরত আনা যাবে না। তাই ব্যাকআপ কোড নিয়মিত তৈরি করে নিরাপদ জায়গায় রাখুন।</p>
+<p><b>৩. পূর্ণ প্রাইভেসি পলিসি</b><br><a href="https://hisabsathi-app.github.io/privacy.html" target="_blank" rel="noopener">পূর্ণ প্রাইভেসি পলিসি পড়ুন</a><br>প্রকাশক: HR Creation · যোগাযোগ: <a href="mailto:mdhabiburrahman0978@gmail.com">mdhabiburrahman0978@gmail.com</a></p></div></section>
 
 <section id="s-backup">
 <div class="card">
@@ -299,7 +362,7 @@ section[hidden]{display:none}
 <a class="card mi" href="#rec"><span>🔁 নিয়মিত খরচ ও রিমাইন্ডার</span><span>›</span></a></section>
 
 <section id="s-ex-list">
-<div class="card"><h2>সাম্প্রতিক খরচ</h2><div id="elist"></div></div>
+<div class="card"><h2>খরচের তালিকা</h2><div class="row" id="efil"><button type="button" class="g" data-f="cur">এই মাস</button><button type="button" class="g" data-f="prev">গত মাস</button><button type="button" class="g" data-f="all">সব মাস</button></div><div id="elist"></div></div>
 </section>
 
 <section id="s-ex-report">
@@ -454,6 +517,7 @@ $('plist').onclick=e=>{const t=e.target.dataset;
  else if(t.x!==undefined)S.plan.splice(+t.x,1);else return;save();renderPlan()};
 
 /* expense */
+var eF='all',eC={};
 function renderExp(){
  const mo=today.slice(0,7);
  const sum=a=>a.reduce((s,x)=>s+x.a,0),ms=S.exp.filter(x=>x.d.startsWith(mo)),mt=sum(ms),b=parseFloat(S.settings.budget)||0;
@@ -464,11 +528,16 @@ function renderExp(){
  $('eb').textContent=b?money(b):'দেওয়া হয়নি';
  $('er').textContent=b?money(b-mt):'—';$('er').className=b&&b-mt<0?'bad':'ok';
  $('bmsg').textContent=b?'এ মাসে খরচ হয়েছে '+money(mt)+', বাকি '+money(b-mt):'';
- const L=S.exp.map((x,i)=>({...x,i})).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,30);
- $('elist').innerHTML=L.map(x=>`<div class="it"><span class="l">${esc(x.n||'খরচ')}<br><small class="mu">${dfmt(x.d)}</small></span><b>${money(x.a)}</b><button class="s" data-x="${x.i}">মুছুন</button></div>`).join('')||'<p class="mu">কোনো খরচ নেই</p>';
+ const f=eF||'all',cl=eC||{},yy=+mo.slice(0,4),mm=+mo.slice(5,7),pk=mm===1?(yy-1)+'-12':yy+'-'+String(mm-1).padStart(2,'0');
+ const L=S.exp.map((x,i)=>({...x,i})).filter(x=>f==='all'||(f==='cur'&&x.d.startsWith(mo))||(f==='prev'&&x.d.startsWith(pk))).sort((a,b)=>b.d.localeCompare(a.d));
+ const G={};L.forEach(x=>{const k=x.d.slice(0,7);(G[k]=G[k]||[]).push(x)});
+ document.querySelectorAll('#efil button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+ $('elist').innerHTML=Object.keys(G).sort().reverse().map((k,n)=>{const cs=(k in cl)?cl[k]:n>=3;return `<button type="button" class="eh" data-m="${k}" data-c="${cs?1:0}"><span>${new Date(k+'-15').toLocaleDateString('bn-BD',{month:'long',year:'numeric'})}</span><small>মোট ${money(sum(G[k]))} ${cs?'▸':'▾'}</small></button>`+(cs?'':G[k].map(x=>`<div class="it"><span class="l">${esc(x.n||'খরচ')}<br><small class="mu">${dfmt(x.d)}</small></span><b>${money(x.a)}</b><button class="s" data-x="${x.i}">মুছুন</button></div>`).join(''))}).join('')||'<p class="mu">কোনো খরচ নেই</p>';
+ if(L.length)$('elist').insertAdjacentHTML('beforeend',`<div class="line tot"><span>মোট</span><b>${money(sum(L))}</b></div>`);
 }
 $('eadd').onclick=()=>{const a=v('ea');if(a<=0||!$('ed').value)return;S.exp.push({a,n:$('en').value.trim(),d:$('ed').value});$('ea').value='';$('en').value='';save();renderExp()};
-$('elist').onclick=e=>{const i=e.target.dataset.x;if(i===undefined)return;S.exp.splice(+i,1);save();renderExp()};
+$('elist').onclick=e=>{const h=e.target.closest('.eh');if(h){eC=eC||{};eC[h.dataset.m]=h.dataset.c!=='1';renderExp();return}const i=e.target.dataset.x;if(i===undefined)return;S.exp.splice(+i,1);save();renderExp()};
+$('efil').onclick=e=>{const f=e.target.dataset.f;if(!f)return;eF=f;renderExp()};
 
 $('bi').value=S.settings.budget??'';
 $('bsave').onclick=()=>{S.settings.budget=$('bi').value;save();renderExp()};
