@@ -68,7 +68,7 @@ body{padding-bottom:96px}
 #ofab,#dadd{width:58px;height:58px;border-radius:50%;font-size:2rem;line-height:1;margin:0;padding:0;box-shadow:0 4px 14px #0004;pointer-events:auto}
 .box{background:var(--card);width:100%;max-width:520px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}
 section[hidden]{display:none}
-#efil button.on{background:var(--pr);color:var(--prt)}
+#efil button.on,#pfil button.on{background:var(--pr);color:var(--prt)}
 .eh{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin:14px 0 2px;padding:10px 12px;background:var(--bd);color:var(--tx);border-radius:10px;font-weight:700;text-align:left}
 .eh small{font-weight:400;color:var(--mu);font-size:.85rem}
 </style>
@@ -275,8 +275,8 @@ section[hidden]{display:none}
 </section>
 
 <section id="s-info-privacy"><div class="card"><h2>প্রাইভেসি পলিসি</h2>
-<p><b>১. আপনার তথ্য কোথায় থাকে</b><br>আপনার সব তথ্য (বেতন, ওভারটাইম, খরচ, সঞ্চয়, দেনা পাওনা, নাম ও মোবাইল নম্বর) শুধু আপনার নিজের ফোনেই সেভ থাকে এবং আপনার নিয়ন্ত্রণে থাকে। আমরা আপনার কোনো তথ্য সংরক্ষণ করি না।</p>
-<p><b>২. ব্যাকআপ</b><br>যেহেতু আমরা আপনার তথ্য সংরক্ষণ করি না, তাই ব্যাকআপ কোড আপনি নিজে তৈরি করেন এবং নিজের কাছে রাখেন। অ্যাপের ডেটা মুছলে (Clear data), অ্যাপ আনইনস্টল করলে বা ফোন বদলালে ব্যাকআপ ছাড়া তথ্য ফেরত আনা যাবে না। তাই ব্যাকআপ কোড নিয়মিত তৈরি করে নিরাপদ জায়গায় রাখুন।</p>
+<p><b>১. আপনার তথ্য কোথায় থাকে</b><br>আপনার সব তথ্য (বেতন, ওভারটাইম, খরচ, সঞ্চয়, দেনা পাওনা, নাম ও মোবাইল নম্বর) শুধু আপনার নিজের ফোনেই সেভ থাকে এবং আপনার নিয়ন্ত্রণে থাকে। আমরা আপনার হিসাবের কোনো তথ্য সংরক্ষণ করি না।</p>
+<p><b>২. ব্যাকআপ</b><br>যেহেতু আমরা আপনার হিসাবের তথ্য সংরক্ষণ করি না, তাই ব্যাকআপ কোড আপনি নিজে তৈরি করেন এবং নিজের কাছে রাখেন। অ্যাপের ডেটা মুছলে (Clear data), অ্যাপ আনইনস্টল করলে বা ফোন বদলালে ব্যাকআপ ছাড়া তথ্য ফেরত আনা যাবে না। তাই ব্যাকআপ কোড নিয়মিত তৈরি করে নিরাপদ জায়গায় রাখুন।</p>
 <p><b>৩. পূর্ণ প্রাইভেসি পলিসি</b><br><a href="https://hisabsathi-app.github.io/privacy.html" target="_blank" rel="noopener">পূর্ণ প্রাইভেসি পলিসি পড়ুন</a><br>প্রকাশক: HR Creation · যোগাযোগ: <a href="mailto:mdhabiburrahman0978@gmail.com">mdhabiburrahman0978@gmail.com</a></p></div></section>
 
 <section id="s-backup">
@@ -375,7 +375,7 @@ section[hidden]{display:none}
 <div class="line"><span>মাসের বাজেট</span><b id="eb">—</b></div>
 <div class="line tot"><span>বাজেটের বাকি</span><span id="er">—</span></div>
 </div>
-<div class="card"><h2>খাত অনুযায়ী (এই মাস)</h2><div id="pie"></div></div><div class="card" id="xcmp"></div></section>
+<div class="card"><h2 id="pieh">খাত অনুযায়ী (এই মাস)</h2><div class="row" id="pfil"><button type="button" class="g" data-f="cur">এই মাস</button><button type="button" class="g" data-f="prev">গত মাস</button><button type="button" class="g" data-f="all">সব মাস</button></div><div id="pie"></div></div><div class="card" id="xcmp"></div></section>
 
 <section id="s-ex-budget">
 <div class="card">
@@ -668,11 +668,15 @@ const cmp=(c,p,up,f=money)=>`<h2>গত মাসের সাথে তুল�
 /* খরচ: খাত + চার্ট */
 let n0=0;g('eadd').addEventListener('click',()=>{n0=S.exp.length},true);
 g('eadd').addEventListener('click',()=>{if(S.exp.length>n0){S.exp[S.exp.length-1].c=g('ecat').value;save();renderExp()}});
-function xe(){const mo=today.slice(0,7),ms=S.exp.filter(x=>x.d.startsWith(mo)),by={};ms.forEach(x=>{const k=x.c||C[C.length-1];by[k]=(by[k]||0)+x.a});
+var pF='cur';
+function xe(){const mo=today.slice(0,7),ms=pF==='all'?S.exp.slice():S.exp.filter(x=>x.d.startsWith(pF==='prev'?mkey(mo,-1):mo)),by={};ms.forEach(x=>{const k=x.c||C[C.length-1];by[k]=(by[k]||0)+x.a});
  const t=ms.reduce((s,x)=>s+x.a,0),en=Object.entries(by).sort((a,b)=>b[1]-a[1]);let a=0;
  const cg=en.map(([k,x],i)=>{const s=a;a+=x/t*100;return PC[i%PC.length]+' '+s+'% '+a+'%'}).join(',');
- g('pie').innerHTML=t?`<div style="display:flex;gap:14px;align-items:center"><div style="width:110px;height:110px;border-radius:50%;flex:none;background:conic-gradient(${cg})"></div><div style="flex:1">${en.map(([k,x],i)=>`<div class="line"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${PC[i%PC.length]};margin-right:6px"></i>${esc(k)}</span><b>${money(x)}</b></div>`).join('')}</div></div>`:'<p class="mu">এই মাসে কোনো খরচ নেই</p>';
- g('xcmp').innerHTML=cmp(t,S.exp.filter(x=>x.d.startsWith(mkey(mo,-1))).reduce((s,x)=>s+x.a,0),false)}
+ g('pie').innerHTML=t?`<div style="display:flex;gap:14px;align-items:center"><div style="width:110px;height:110px;border-radius:50%;flex:none;background:conic-gradient(${cg})"></div><div style="flex:1">${en.map(([k,x],i)=>`<div class="line"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${PC[i%PC.length]};margin-right:6px"></i>${esc(k)}</span><b>${money(x)}</b></div>`).join('')}</div></div>`:'<p class="mu">'+(pF==='all'?'কোনো খরচ নেই':pF==='prev'?'গত মাসে কোনো খরচ নেই':'এই মাসে কোনো খরচ নেই')+'</p>';
+ g('pieh').textContent='খাত অনুযায়ী ('+(pF==='all'?'সব মাস':pF==='prev'?'গত মাস':'এই মাস')+')';
+ document.querySelectorAll('#pfil button').forEach(b=>b.classList.toggle('on',b.dataset.f===pF));
+ g('xcmp').innerHTML=cmp(S.exp.filter(x=>x.d.startsWith(mo)).reduce((s,x)=>s+x.a,0),S.exp.filter(x=>x.d.startsWith(mkey(mo,-1))).reduce((s,x)=>s+x.a,0),false)}
+g('pfil').onclick=e=>{const f=e.target.dataset.f;if(!f)return;pF=f;xe()};
 const re=renderExp;window.renderExp=()=>{re();xe();xr()};
 /* নিয়মিত খরচ */
 S.rec=S.rec||[];
