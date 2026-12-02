@@ -375,7 +375,7 @@ section[hidden]{display:none}
 <div class="line"><span>মাসের বাজেট</span><b id="eb">—</b></div>
 <div class="line tot"><span>বাজেটের বাকি</span><span id="er">—</span></div>
 </div>
-<div class="card"><h2 id="pieh">খাত অনুযায়ী (এই মাস)</h2><div class="row" id="pfil"><button type="button" class="g" data-f="cur">এই মাস</button><button type="button" class="g" data-f="prev">গত মাস</button><button type="button" class="g" data-f="all">সব মাস</button></div><div id="pie"></div></div><div class="card" id="xcmp"></div></section>
+<div class="card"><h2 id="pieh">খাত অনুযায়ী (এই মাস)</h2><div class="row" id="pfil"><button type="button" class="g" data-f="cur">এই মাস</button><button type="button" class="g" data-f="prev">গত মাস</button><button type="button" class="g" data-f="prev2">২ মাস আগে</button></div><div id="pie"></div></div><div class="card" id="xcmp"></div></section>
 
 <section id="s-ex-budget">
 <div class="card">
@@ -669,11 +669,11 @@ const cmp=(c,p,up,f=money)=>`<h2>গত মাসের সাথে তুল�
 let n0=0;g('eadd').addEventListener('click',()=>{n0=S.exp.length},true);
 g('eadd').addEventListener('click',()=>{if(S.exp.length>n0){S.exp[S.exp.length-1].c=g('ecat').value;save();renderExp()}});
 var pF='cur';
-function xe(){const mo=today.slice(0,7),ms=pF==='all'?S.exp.slice():S.exp.filter(x=>x.d.startsWith(pF==='prev'?mkey(mo,-1):mo)),by={};ms.forEach(x=>{const k=x.c||C[C.length-1];by[k]=(by[k]||0)+x.a});
+function xe(){const mo=today.slice(0,7),ms=S.exp.filter(x=>x.d.startsWith(pF==='prev'?mkey(mo,-1):pF==='prev2'?mkey(mo,-2):mo)),by={};ms.forEach(x=>{const k=x.c||C[C.length-1];by[k]=(by[k]||0)+x.a});
  const t=ms.reduce((s,x)=>s+x.a,0),en=Object.entries(by).sort((a,b)=>b[1]-a[1]);let a=0;
  const cg=en.map(([k,x],i)=>{const s=a;a+=x/t*100;return PC[i%PC.length]+' '+s+'% '+a+'%'}).join(',');
- g('pie').innerHTML=t?`<div style="display:flex;gap:14px;align-items:center"><div style="width:110px;height:110px;border-radius:50%;flex:none;background:conic-gradient(${cg})"></div><div style="flex:1">${en.map(([k,x],i)=>`<div class="line"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${PC[i%PC.length]};margin-right:6px"></i>${esc(k)}</span><b>${money(x)}</b></div>`).join('')}</div></div>`:'<p class="mu">'+(pF==='all'?'কোনো খরচ নেই':pF==='prev'?'গত মাসে কোনো খরচ নেই':'এই মাসে কোনো খরচ নেই')+'</p>';
- g('pieh').textContent='খাত অনুযায়ী ('+(pF==='all'?'সব মাস':pF==='prev'?'গত মাস':'এই মাস')+')';
+ g('pie').innerHTML=t?`<div style="display:flex;gap:14px;align-items:center"><div style="width:110px;height:110px;border-radius:50%;flex:none;background:conic-gradient(${cg})"></div><div style="flex:1">${en.map(([k,x],i)=>`<div class="line"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${PC[i%PC.length]};margin-right:6px"></i>${esc(k)}</span><b>${money(x)}</b></div>`).join('')}</div></div>`:'<p class="mu">'+(pF==='prev2'?'ওই মাসে কোনো খরচ নেই':pF==='prev'?'গত মাসে কোনো খরচ নেই':'এই মাসে কোনো খরচ নেই')+'</p>';
+ g('pieh').textContent='খাত অনুযায়ী ('+(pF==='prev2'?new Date(mkey(mo,-2)+'-15').toLocaleDateString('bn-BD',{month:'long',year:'numeric'}):pF==='prev'?'গত মাস':'এই মাস')+')';
  document.querySelectorAll('#pfil button').forEach(b=>b.classList.toggle('on',b.dataset.f===pF));
  g('xcmp').innerHTML=cmp(S.exp.filter(x=>x.d.startsWith(mo)).reduce((s,x)=>s+x.a,0),S.exp.filter(x=>x.d.startsWith(mkey(mo,-1))).reduce((s,x)=>s+x.a,0),false)}
 g('pfil').onclick=e=>{const f=e.target.dataset.f;if(!f)return;pF=f;xe()};
